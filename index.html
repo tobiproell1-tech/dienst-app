@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3f73bd" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Meine Dienste" />
+  <title>MPO Dienstübersicht</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><strong>MPO</strong><small>Web Portal</small></div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item" type="button"><span class="nav-icon">◎</span><span>Wunschmeldungen</span></button>
+        <button class="nav-item" type="button"><span class="nav-icon">♧</span><span>An- und Abwesenheiten</span></button>
+        <button class="nav-item" type="button"><span class="nav-icon">△</span><span>Konflikte</span></button>
+        <button class="nav-item active" type="button"><span class="nav-icon">▦</span><span>Meine Dienste</span></button>
+      </nav>
+      <div class="quick-access">
+        <p>Schnellzugriff</p>
+        <button type="button">Mitarbeiter*innen</button>
+        <button type="button">Dienste</button>
+        <button type="button">Diensttausche</button>
+        <button type="button">Kalenderabo</button>
+      </div>
+      <div class="sidebar-footer">
+        <div class="avatar">TP</div>
+        <div><strong>Pröll Tobias</strong><small>w058418</small></div>
+        <button class="icon-button" type="button" aria-label="Einstellungen">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Navigation öffnen">☰</button>
+        <div class="live-status"><span class="live-dot"></span><span>Automatische Aktualisierung</span><strong id="lastUpdate">Jetzt</strong></div>
+        <button class="icon-button notification" type="button" aria-label="Benachrichtigungen">♢<span>2</span></button>
+      </header>
+
+      <div class="content">
+        <div class="page-heading">
+          <div><p class="eyebrow">Dienstplan</p><h1>Meine Dienste</h1></div>
+          <button class="primary-button" id="todayButton" type="button">Zur aktuellen Woche</button>
+        </div>
+
+        <section class="filter-card">
+          <div class="filter-grid">
+            <label><span>Von</span><input id="fromDate" type="date" value="2026-12-14" /></label>
+            <label><span>Bis</span><input id="toDate" type="date" value="2027-01-10" /></label>
+            <label><span>DienstNr.</span><input id="serviceNumber" type="text" placeholder="z. B. 91043" /></label>
+            <label><span>Einheit</span><select id="unitFilter"><option value="">Alle Einheiten</option><option value="NKTW">NKTW</option><option value="RTW">RTW</option></select></label>
+            <div class="filter-actions"><button class="secondary-button" id="clearFilters" type="button">Filter leeren</button></div>
+          </div>
+        </section>
+
+        <section class="summary-grid">
+          <article class="summary-card"><div class="summary-icon blue">◷</div><div><span>Dienste Stunden</span><strong id="hoursCount">0,00</strong></div></article>
+          <article class="summary-card"><div class="summary-icon green">▦</div><div><span>Dienste Anzahl</span><strong id="serviceCount">0</strong></div></article>
+          <article class="summary-card"><div class="summary-icon violet">◉</div><div><span>Auslastung</span><strong id="utilization">0,00 %</strong></div></article>
+        </section>
+
+        <section class="schedule-card">
+          <div class="schedule-toolbar">
+            <div><p class="eyebrow">Dezember 2026 – Januar 2027</p><h2>Dienstplan</h2></div>
+            <div class="view-toggle"><button class="active" type="button" data-view="list">Liste</button><button type="button" data-view="calendar">Kalender</button></div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Dienst</th><th>Zeit</th><th>Einheit</th><th>Funktion</th><th>Status</th></tr></thead><tbody id="servicesTable"></tbody></table></div>
+          <div id="calendarView" class="calendar-view" hidden></div>
+          <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>Keine Dienste gefunden</h3><p>Bitte passe die Filter an.</p></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="detail-panel" id="detailPanel">
+    <div class="detail-header"><div><p class="eyebrow">Dienstdetails</p><h2 id="detailTitle">Dienst</h2></div><button class="icon-button" id="closeDetail" type="button" aria-label="Schließen">×</button></div>
+    <div id="detailContent"></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite">Dienste aktualisiert</div>
+  <script src="./app.js"></script>
+</body>
+</html>
