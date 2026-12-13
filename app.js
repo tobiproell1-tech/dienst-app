@@ -116,9 +116,17 @@ window.addEventListener("message",(event)=>{
   });
   document.getElementById("fromDate").value=services[0]?.date||document.getElementById("fromDate").value;
   document.getElementById("toDate").value=services.at(-1)?.date||document.getElementById("toDate").value;
+  try { localStorage.setItem("mpo-services", JSON.stringify(live)); } catch (_) {}
   render();
   updateLiveStatus();
 });
+
+try {
+  const cached=JSON.parse(localStorage.getItem("mpo-services"));
+  if(Array.isArray(cached)&&cached.length){
+    window.dispatchEvent(new MessageEvent("message",{origin:"https://portal.wrk.at",data:{type:"mpo-shifts",services:cached}}));
+  }
+} catch (_) {}
 
 render();setInterval(updateLiveStatus,60000);
 
